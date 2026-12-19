@@ -1,0 +1,250 @@
+/*
+ * The game screen's control-room theme.
+ *
+ * Dark slate panels, teal for the selected and active things, gold for
+ * money, red for health. GameView adds the style classes used here.
+ *
+ * Sizes are in em, measured against the root's font size (13px at the
+ * design size), so the whole screen grows when GameView raises it for a
+ * bigger window. Borders and hairlines stay in pixels.
+ */
+
+.game-root {
+    -fx-background-color: #14181b;
+    -fx-font-size: 13px;
+}
+
+.game-root .label {
+    -fx-text-fill: #d8e6e1;
+}
+
+
+/* ---- stats bar ---- */
+
+.stats-bar {
+    -fx-padding: 0.77em 0.77em 0 0.77em;
+}
+
+.chip {
+    -fx-background-color: #1e2529;
+    -fx-border-color: #2f3a3f;
+    -fx-background-radius: 0.615em;
+    -fx-border-radius: 0.615em;
+    -fx-padding: 0.385em 0.77em 0.385em 0.77em;
+}
+
+.chip-value {
+    -fx-font-family: "monospace";
+}
+
+.round-button {
+    -fx-background-color: #1e2529;
+    -fx-border-color: #2f3a3f;
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-min-width: 2.615em;
+    -fx-min-height: 2.615em;
+    -fx-max-width: 2.615em;
+    -fx-max-height: 2.615em;
+    -fx-cursor: hand;
+}
+
+.start-wave-button {
+    -fx-background-color: #2f7f6a;
+    -fx-border-color: #5fd9a8;
+    -fx-background-radius: 0.615em;
+    -fx-border-radius: 0.615em;
+    -fx-text-fill: #e1f5ee;
+    -fx-font-weight: bold;
+    -fx-padding: 0.462em 1.077em 0.462em 1.077em;
+    -fx-cursor: hand;
+}
+
+.start-wave-button:hover {
+    -fx-background-color: #3a9a80;
+}
+
+.round-button:hover {
+    -fx-background-color: #263035;
+}
+
+
+/* ---- map ---- */
+
+.map-frame {
+    -fx-padding: 0.77em;
+}
+
+
+/* ---- side panel ---- */
+
+.side-panel {
+    -fx-padding: 0.77em 0.77em 0.77em 0;
+}
+
+.section-label {
+    -fx-font-size: 0.846em;
+    -fx-text-fill: #7f938c;
+}
+
+.game-root .section-label {
+    -fx-text-fill: #7f938c;
+}
+
+.divider {
+    -fx-background-color: #2f3a3f;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+.hint {
+    -fx-font-size: 0.923em;
+}
+
+.game-root .hint {
+    -fx-text-fill: #9fb2ab;
+}
+
+
+/* ---- tower cards ---- */
+
+.tower-card {
+    -fx-background-color: #1e2529;
+    -fx-border-color: #2f3a3f;
+    -fx-background-radius: 0.615em;
+    -fx-border-radius: 0.615em;
+    -fx-border-width: 1.5;
+    -fx-padding: 0.308em;
+    -fx-cursor: hand;
+}
+
+.tower-card:hover {
+    -fx-background-color: #263035;
+}
+
+.tower-card:selected {
+    -fx-border-color: #5fd9a8;
+    -fx-background-color: #1d2d2a;
+}
+
+.card-name {
+    -fx-font-size: 0.923em;
+}
+
+.game-root .card-price {
+    -fx-font-family: "monospace";
+    -fx-font-size: 0.846em;
+    -fx-text-fill: #e8c35a;
+}
+
+
+/* ---- actions and control groups ---- */
+
+.group-button,
+.action-button {
+    -fx-background-color: #1e2529;
+    -fx-border-color: #2f3a3f;
+    -fx-background-radius: 0.46em;
+    -fx-border-radius: 0.46em;
+    -fx-text-fill: #d8e6e1;
+    -fx-font-size: 0.846em;
+    -fx-padding: 0.385em 0.308em 0.385em 0.308em;
+    -fx-cursor: hand;
+}
+
+.group-button:hover,
+.action-button:hover {
+    -fx-background-color: #263035;
+}
+
+.group-button:selected {
+    -fx-background-color: #2f7f6a;
+    -fx-border-color: #2f7f6a;
+    -fx-text-fill: #e1f5ee;
+}
+
+.action-button:selected {
+    -fx-background-color: #5a2422;
+    -fx-border-color: #e0524a;
+    -fx-text-fill: #f7c1c1;
+}
+
+.upgrade-button {
+    -fx-background-color: #e8c35a;
+    -fx-background-radius: 0.46em;
+    -fx-text-fill: #412402;
+    -fx-font-size: 0.846em;
+    -fx-padding: 0.385em 0.308em 0.385em 0.308em;
+    -fx-cursor: hand;
+}
+
+.upgrade-button:hover {
+    -fx-background-color: #f0d074;
+}
+
+.upgrade-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+
+/* ---- status bar ---- */
+
+.status-bar {
+    -fx-padding: 0 0.77em 0.77em 0.77em;
+}
+
+.game-root .status-text {
+    -fx-text-fill: #9fb2ab;
+    -fx-font-size: 0.923em;
+}
+
+
+/* ---- control group chips and the fire button ---- */
+
+.group-chip {
+    -fx-background-color: #1e2529;
+    -fx-border-color: #2f3a3f;
+    -fx-background-radius: 0.46em;
+    -fx-border-radius: 0.46em;
+    -fx-text-fill: #d8e6e1;
+    -fx-font-family: "monospace";
+    -fx-font-size: 0.846em;
+    -fx-padding: 0.23em 0.54em 0.23em 0.54em;
+    -fx-cursor: hand;
+}
+
+.group-chip:hover {
+    -fx-background-color: #263035;
+}
+
+.group-chip:empty {
+    -fx-opacity: 0.5;
+}
+
+.group-chip:selected {
+    -fx-background-color: #2f7f6a;
+    -fx-border-color: #5fd9a8;
+    -fx-text-fill: #e1f5ee;
+    -fx-opacity: 1;
+}
+
+.fire-button {
+    -fx-background-color: #5a2422;
+    -fx-border-color: #e0524a;
+    -fx-background-radius: 0.46em;
+    -fx-border-radius: 0.46em;
+    -fx-text-fill: #f7c1c1;
+    -fx-font-size: 0.846em;
+    -fx-font-weight: bold;
+    -fx-padding: 0.23em 0.77em 0.23em 0.77em;
+    -fx-cursor: hand;
+}
+
+.fire-button:hover {
+    -fx-background-color: #6e2c29;
+}
+
+.fire-button:pressed {
+    -fx-background-color: #e0524a;
+    -fx-text-fill: #2a0b0a;
+}

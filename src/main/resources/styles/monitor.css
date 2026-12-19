@@ -1,0 +1,171 @@
+/*
+ * The security monitor used for the main menu, defeat and victory screens.
+ *
+ * Each mood class sets one accent colour, which the title, buttons and
+ * header pick up: teal for normal, red for an alert, green for all clear.
+ *
+ * Sizes are in em, measured against the root's font size (13px at the
+ * design size), so the monitor grows when MonitorScreen raises it for a
+ * bigger window. Borders stay in pixels.
+ */
+
+.monitor-room {
+    -fx-background-color: #0b0d0e;
+}
+
+.monitor-bezel {
+    -fx-background-color: #23282b;
+    -fx-background-radius: 1.385em;
+    -fx-border-color: #343b3f;
+    -fx-border-radius: 1.385em;
+    -fx-border-width: 2;
+    -fx-padding: 1.69em 1.69em 0.92em 1.69em;
+}
+
+.bezel-label {
+    -fx-font-family: "monospace";
+    -fx-font-size: 0.77em;
+    -fx-text-fill: #6b7579;
+}
+
+.power-light {
+    -fx-fill: #5fd9a8;
+}
+
+.power-light-alert {
+    -fx-fill: #e0524a;
+}
+
+.monitor-screen {
+    -fx-background-radius: 0.77em;
+    -fx-border-color: #0a0c0d;
+    -fx-border-width: 3;
+    -fx-border-radius: 0.77em;
+}
+
+.monitor-screen .label {
+    -fx-font-family: "monospace";
+}
+
+
+/* ---- header ---- */
+
+.monitor-header .label {
+    -fx-font-size: 0.923em;
+}
+
+.rec-dot {
+    -fx-fill: #e0524a;
+}
+
+
+/* ---- content ---- */
+
+.monitor-content {
+    -fx-spacing: 1.077em;
+}
+
+.monitor-buttons {
+    -fx-spacing: 0.923em;
+}
+
+.monitor-title {
+    -fx-font-size: 3.077em;
+    -fx-font-weight: bold;
+}
+
+.monitor-subtitle {
+    -fx-font-size: 1.077em;
+}
+
+.monitor-report {
+    -fx-font-size: 1em;
+    -fx-line-spacing: 0.3em;
+}
+
+.console-button {
+    -fx-background-color: transparent;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 0.3em;
+    -fx-border-radius: 0.3em;
+    -fx-font-family: "monospace";
+    -fx-font-size: 1em;
+    -fx-padding: 0.615em 1.846em 0.615em 1.846em;
+    -fx-min-width: 14.6em;
+    -fx-cursor: hand;
+}
+
+
+/* ---- normal: teal ---- */
+
+.mood-normal {
+    -fx-background-color: #0c1a17;
+}
+
+.mood-normal .label {
+    -fx-text-fill: #8fe8c4;
+}
+
+.mood-normal .monitor-title {
+    -fx-text-fill: #5fd9a8;
+}
+
+.mood-normal .console-button {
+    -fx-border-color: #5fd9a8;
+    -fx-text-fill: #5fd9a8;
+}
+
+.mood-normal .console-button:hover {
+    -fx-background-color: #5fd9a8;
+    -fx-text-fill: #0c1a17;
+}
+
+
+/* ---- alert: red ---- */
+
+.mood-alert {
+    -fx-background-color: #1a0c0c;
+}
+
+.mood-alert .label {
+    -fx-text-fill: #f09595;
+}
+
+.mood-alert .monitor-title {
+    -fx-text-fill: #ff6b5e;
+}
+
+.mood-alert .console-button {
+    -fx-border-color: #ff6b5e;
+    -fx-text-fill: #ff6b5e;
+}
+
+.mood-alert .console-button:hover {
+    -fx-background-color: #ff6b5e;
+    -fx-text-fill: #1a0c0c;
+}
+
+
+/* ---- clear: green ---- */
+
+.mood-clear {
+    -fx-background-color: #0c1a10;
+}
+
+.mood-clear .label {
+    -fx-text-fill: #a9ecb0;
+}
+
+.mood-clear .monitor-title {
+    -fx-text-fill: #7ee08a;
+}
+
+.mood-clear .console-button {
+    -fx-border-color: #7ee08a;
+    -fx-text-fill: #7ee08a;
+}
+
+.mood-clear .console-button:hover {
+    -fx-background-color: #7ee08a;
+    -fx-text-fill: #0c1a10;
+}

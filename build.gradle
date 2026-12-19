@@ -1,0 +1,200 @@
+/*
+ * COMP 2522 — canonical lab build.
+ *
+ * Derived from the Lab 00 canonical build, plus the JavaFX plugin.
+ *
+ * Static analysis reports but never blocks. Checkstyle, PMD and SpotBugs all
+ * run with ignoreFailures = true and always leave HTML reports behind in
+ * build/reports/. Read them. They are how you learn what good Java looks like.
+ */
+
+plugins {
+    id 'application'
+    id 'java'
+    id 'checkstyle'
+    id 'com.github.spotbugs' version '6.4.8'
+    id 'pmd'
+    id 'jacoco'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+ext {
+    javaVersion   = 25
+    javafxVersion = '25.0.1'
+
+    // Pinned so that every student machine resolves exactly the same tools.
+    checkstyleVer = '13.0.0'
+    pmdVer        = '7.20.0'
+    jacocoVer     = '0.8.14'
+    junitBomVer   = '5.14.2'
+}
+
+application {
+    mainClass = 'ca.bcit.comp2522.towerdefence.ui.TowerDefenceApp'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+javafx {
+    version = javafxVersion
+    modules = ['javafx.controls']
+}
+
+
+/* -----------------------------------------------------------------
+   Compilation hygiene
+   ----------------------------------------------------------------- */
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all']
+}
+
+/* -----------------------------------------------------------------
+   JUnit 5
+   ----------------------------------------------------------------- */
+dependencies {
+    testImplementation platform("org.junit:junit-bom:${junitBomVer}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+
+    // Student-friendly: a failing test does not fail the build. You will still
+    // see red in IntelliJ and in the test report, which is what matters.
+    ignoreFailures = true
+
+    testLogging { events 'passed', 'skipped', 'failed' }
+
+    finalizedBy jacocoTestReport
+}
+
+/* -----------------------------------------------------------------
+   JaCoCo coverage
+   ----------------------------------------------------------------- */
+jacoco { toolVersion = jacocoVer }
+
+jacocoTestReport {
+    dependsOn test
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect { dir ->
+            fileTree(dir: dir, exclude: [
+                    '**/Main*',
+                    '**/*App*',
+                    '**/*Canvas*',
+                    '**/*Launcher*',
+                    '**/module-info.class'
+            ])
+        }))
+    }
+}
+
+/* -----------------------------------------------------------------
+   Checkstyle
+   ----------------------------------------------------------------- */
+checkstyle {
+    toolVersion = checkstyleVer
+    ignoreFailures = true
+}
+
+tasks.named('checkstyleTest') { enabled = false }
+
+tasks.withType(Checkstyle).configureEach {
+    reports {
+        html.required = true
+        xml.required = false
+    }
+}
+
+/* -----------------------------------------------------------------
+   SpotBugs
+   ----------------------------------------------------------------- */
+spotbugs {
+    ignoreFailures = true
+    showStackTraces = true
+    showProgress = true
+}
+
+tasks.named('spotbugsTest') { enabled = false }
+
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach {
+    ignoreFailures = true
+    reports {
+        html.required.set(true)
+        xml.required.set(false)
+    }
+}
+
+/* -----------------------------------------------------------------
+   PMD
+   ----------------------------------------------------------------- */
+pmd {
+    toolVersion = pmdVer
+    ignoreFailures = true
+    consoleOutput = true
+    ruleSets = [
+            'category/java/errorprone.xml',
+            'category/java/bestpractices.xml'
+    ]
+}
+
+tasks.named('pmdTest') { enabled = false }
+
+/* -----------------------------------------------------------------
+   Opening the window.
+
+   `run` starts the console driver, Main, which is what the Sample
+   Execution in the spec shows. `runApp` starts the JavaFX application
+   and opens the window.
+
+   The JavaFX plugin wires the module path into `run` alone, so this
+   task states it explicitly. Without those two jvmArgs the JVM stops
+   with "JavaFX runtime components are missing".
+   ----------------------------------------------------------------- */
+tasks.register('runApp', JavaExec) {
+    group = 'application'
+    description = 'Runs the JavaFX application and opens the window.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ca.bcit.comp2522.towerdefence.ui.TowerDefenceApp'
+    doFirst {
+        jvmArgs = ['--module-path', classpath.asPath,
+                   '--add-modules', 'javafx.controls']
+    }
+}
+
+/* -----------------------------------------------------------------
+   One task to run everything. Always completes; always leaves reports.
+   ----------------------------------------------------------------- */
+tasks.register('courseCheck') {
+    group = 'verification'
+    description = 'Runs tests and all static analysis, and always produces reports.'
+    dependsOn 'test', 'checkstyleMain', 'spotbugsMain', 'pmdMain', 'jacocoTestReport'
+}
+
+/*--------------------------------------------------------------------
+    Jar creator
+    ------------------------------------------------------------------*/
+tasks.register('fatJar', Jar) {
+    group = 'build'
+    description = 'Builds a runnable jar with JavaFX included.'
+    archiveClassifier = 'all'
+    manifest {
+        attributes 'Main-Class': 'ca.bcit.comp2522.towerdefence.ui.Launcher'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.findAll { it.name.endsWith('jar') }.collect { zipTree(it) }
+    }
+    exclude 'module-info.class', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}
